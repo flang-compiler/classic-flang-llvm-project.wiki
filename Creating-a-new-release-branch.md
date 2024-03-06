@@ -1,0 +1,10 @@
+1. Check out the most newly created stable release tag from upstream [llvm-project](https://github.com/llvm/llvm-project), e.g. `llvmorg-18.1.0`, into a suitably named branch, e.g. `release_18x`.
+2. List all downstream GitHub workflow changes in the current release branch, committed since the upstream stable tag, e.g.
+    ```sh
+    git log --oneline llvmorg-17.0.2.. | grep workflows
+    ```
+   Cherry-pick these workflow changes into the new branch.
+3. Push the new branch to GitHub. Then invoke the ["Pre-compile llvm ARM64" action](https://github.com/flang-compiler/classic-flang-llvm-project/actions/workflows/build_push_docker_image_Ubuntu.yml) manually to initialize the Docker container needed to test Classic Flang on AArch64, by visiting the action page linked above, and clicking "Run workflow". Don't forget to select the new branch (i.e. `rleease_18x`) and check the "True if creating an initial Docker image for this branch" checkbox.
+4. When the action has completed successfully, submit a pull request that targets the new branch, to cherry-pick the remaining downstream patches from the current release branch on to the new branch. Try to keep the commit history intact, especially for more recent changes; for older commits, it may be necessary to squash them to avoid excessive merge conflicts. If you do squash commits, it is advised to keep the message text of those commits in the squashed commit. Some examples are commits [cb0096558aa6](https://github.com/flang-compiler/classic-flang-llvm-project/commit/cb0096558aa673cf2adb4cf0f976a24cf0e9f4c8) and [22499392fe13](https://github.com/flang-compiler/classic-flang-llvm-project/commit/22499392fe13c796718be8361d1fdd55bfc22127).
+5. Before the pull request can be merged, it should pass all tests and be approved by all reviewers as usual. After it is merged successfully, change the default branch in the project settings to point to the new release branch.
+    

@@ -1,7 +1,7 @@
 1. Check out the most newly created stable release tag from upstream [llvm-project](https://github.com/llvm/llvm-project), e.g. `llvmorg-18.1.0`, into a suitably named branch, e.g. `release_18x`.
 2. List all downstream GitHub workflow changes in the current release branch, committed since the upstream stable tag, e.g.
     ```sh
-    git log --oneline llvmorg-17.0.2.. | grep workflows
+    git log --oneline llvmorg-17.0.2..origin/release_17x | grep workflows
     ```
    Cherry-pick these workflow changes into the new branch.
 3. Push the new branch to GitHub. Then invoke the ["Pre-compile llvm ARM64" action](https://github.com/flang-compiler/classic-flang-llvm-project/actions/workflows/build_push_docker_image_Ubuntu.yml) manually to initialize the Docker container needed to test Classic Flang on AArch64, by visiting the action page linked above, and clicking "Run workflow". Don't forget to select the new branch (i.e. `release_18x`) and check the "True if creating an initial Docker image for this branch" checkbox.
